@@ -1,12 +1,362 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
 
-  <head>
-    <title>Abram Akal - Personal webpage</title>
-  </head>
-  
-  <body>
-    <h1>This is Abram Akal's personal webpage.</h1>
-  </body>
 
+<style>
+#myBtn {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99;
+  border: none;
+  outline: none;
+  background: rgba(255, 0, 225, 0.75);
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 10px;
+  width: 50px;
+}
+
+#myBtn:hover {
+background-color: #555;
+}
+
+ol li {
+font-weight:bold;
+}
+
+li > font {
+font-weight:normal;
+}
+
+</style>
+
+
+<meta charset="utf-8">
+<meta name="viewport"    content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Personal website">
+<meta name="author"      content="Abram Akal">
+	
+<title>Abram Akal - Personal website</title>
+<script type="text/javascript" src='assets/js/jquery-2.1.1.min.js'></script>
+<script>
+var $j = jQuery.noConflict();
+</script>
+
+<script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/fontello-embedded.css">
+
+<link rel="stylesheet" href="assets/css/magister.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<script type="text/javascript" src="assets/js/dhtml.js"></script>
+<script type="text/javascript" src="assets/js/livesaat.js"></script>
+<script type="text/javascript" src="assets/js/scripte.js"></script>
+<script type="text/javascript" src="assets/js/mainscripte.js"></script>
+
+
+
+<style>
+span.years {
+
+		width:85px;
+		margin-left:15px;
+		text-align:left;
+		font-size:12px;
+}
+
+span.places {
+
+		width:100px;
+		margin-right:15px;
+		text-align:left;
+}
+
+span.year {
+
+		width:40px;
+		display:inline-block;
+		text-align:left;
+		font-weight:bold;
+
+}
+
+span.event {
+
+		display:inline-block;
+		text-align:left;
+
+}
+
+span.event-d {
+
+		display:inline-block;
+		text-align:left;
+		text-decoration: line-through;
+
+}
+
+span.years-right {
+
+		width:70px;
+		display:inline-block;
+		text-align:right;
+		font-weight:bold;
+		padding-right:10px;
+
+}
+
+span.col-left {
+
+		width:59%;
+		text-align:left;
+		display:inline-block;
+		font-size:12px;
+
+}
+
+span.col-left-big {
+
+		width:59%;
+		text-align:left;
+		display:inline-block;
+
+}
+
+span.col-right {
+
+		width:40%;
+		display:inline-block;
+		text-align:right;
+		font-size:12px;
+
+}
+
+span.col-right-big {
+
+		width:40%;
+		display:inline-block;
+		text-align:right;
+
+}
+
+
+span.sec-right {
+
+		width:80%;
+		display:inline-block;
+		text-align:right;
+
+}
+
+span.sec-left {
+
+		width:19%;
+		display:inline-block;
+		text-align:left;
+
+}
+
+
+font.highl {
+background: rgb(1, 18, 207);
+color:white;
+padding-right:2px;
+padding-left:2px;
+}
+
+font.highlb {
+color: rgb(17, 150, 255, .7);
+font-weight:bold;
+}
+
+font.highlr {
+color: #FF4500;
+font-weight:bold;
+}
+
+font.highlp {
+color: rgb(187, 51, 255, .7);
+font-weight:bold;
+}
+
+font.highle {
+color: rgb(170, 255, 0, .7);
+font-weight:bold;
+}
+
+
+</style>
+
+<style>
+.highlight{-webkit-animation:highlight 1s ease-out;animation:highlight 1s ease-out;-webkit-animation-iteration-count:1;animation-iteration-count:1}@-webkit-keyframes highlight{0%{background-color:transparent}50%{background-color:#BEF781;font-weight:bold;box-shadow:0 0 2px rgba(0,0,0,0.3);}100%{background-color:transparent}}@keyframes highlight{0%{background-color:transparent}50%{background-color:#BEF781;font-weight:bold;box-shadow:0 0 2px rgba(0,0,0,0.3);}100%{background-color:transparent}}
+</style>
+
+
+
+<script type="text/javascript">
+$j(document).ready(function(){
+$j('.signal').each(function() {
+var elem = $j(this);
+setInterval(function() {
+	$j('.signal').fadeTo("900", 0.9);
+	$j('.signal').fadeTo("1100", 1.0);
+}, 4000);
+});
+});
+</script>
+
+</head>
+
+
+<body onload="window.setTimeout('DatumAnzeigen()', 100)">
+
+<script>
+    class MySpan extends HTMLElement {
+      connectedCallback() {
+        const text = this.getAttribute("text");
+        const color = this.getAttribute("color") || "white";
+        const size = this.getAttribute("size") || "14px";
+        
+        const maxLength = 2*7;
+        const addedLength = 7;
+        const textLength = text.length;
+        const percentage = addedLength+textLength;
+        //const percentage = Math.min(100, Math.max(0, percentage));
+
+        //this.innerHTML = `<span style="color:${color}; font-size:${size};">${text}</span>`;
+        this.innerHTML = `<span style="width:${percentage}%; display:inline-block; text-align:left; color:${color}; font-size:${size}; font-family:bold;">${text}</span>
+        <span style="width:${99-percentage}%; display:inline-block; text-align:right;">
+        <hr style="display:inline-block; width:100%; vertical-align:middle; margin:25px 0px;"></span>`;
+      }
+    }
+    customElements.define("my-span", MySpan);
+</script>
+
+<button onclick="topFunction()" id="myBtn" title="Go to top"><i class="fa fa-arrow-circle-up"></i></button>
+
+<div id="bodyContent">
+    <section class="section" id="head">
+        <div class="col-sm-4 col-sm-offset-1" style="margin-top:0px"> 
+            <div style="width:440px; margin-left:30px">
+               <div id="headline">
+                    <span class="col-left">
+                        <b>Abram Akal</b><br>
+                        Postdoc
+                    </span>
+                    <span class="col-right">
+                    </span>
+                
+                    <span style="text-align: center;">
+                        <p><b>
+                        </b></p>
+                    </span>  
+                
+                    <span>             
+                        <div style="text-align: justify;">
+                            <span>
+                            I am interested in the foundational aspects intersecting fundamental physics and information science, particularly, in the context of quantum black holes and cosmology.
+                            </span>
+                        </div>	
+                    </span>
+                </div> 
+                                
+                <my-span text="Contact" color="white" size="14px"></my-span>
+
+                <div id="contact">
+                    <span class="col-left">
+                    Institute for Theoretical Physics<br>
+                    Utrecht University<br>
+                    Princetonplein 5<br>
+                    3584 CC Utrecht<br>
+                    Netherlands
+                    </span>
+                    
+                    <span class="col-right">
+                    <i class="bi bi-buildings">&nbsp;&nbsp;</i>x<br>
+                    <i class="bi bi-door-closed">&nbsp;&nbsp;</i>x<br>
+                    <i class="bi bi-telephone">&nbsp;&nbsp;</i>x<br>
+                    <i class="bi bi-link">&nbsp;&nbsp;</i>x<br>
+                    <i class="bi bi-envelope-at-fill">&nbsp;&nbsp;</i>x                    
+                    </span>
+                </div> 
+                                
+                <my-span text="CV" color="white" size="14px"></my-span>
+                
+                <div id="aff">
+                    <span class="col-left">
+                        Utrecht University // 2022 - 25<br>
+                        Kyoto University // 2019 - 22<br>
+                        Hamburg University // 2018 - 19<br>
+                        DESY & Hamburg University // 2015 - 18<br>
+                    </span>
+                    <span class="col-right">
+                        Postdoc<br>
+                        Postdoc<br>
+                        Postdoc<br>
+                        PhD<br>
+                    </span> 
+                </div> 
+                       
+                <span><hr style="float: right; width: 100%; position: relative;"/></span>
+                
+                <div id="accounts">
+                    <span class="col-left">
+                    
+                    <a href="https://arxiv.org/a/akal_i_1.html" target="_blank">arXiv</a> 
+                    | <a href="https://inspirehep.net/authors/1319434" target="_blank">INSPIRE</a> 
+                    | <a href="https://scholar.google.com/citations?hl=en&user=ztuvjXoAAAAJ&view_op=list_works" target="_blank">Google Scholar</a>
+                    </span>
+                    <span class="col-right">
+                    <a href="https://orcid.org/0000-0001-6538-4293" target="_blank">0000-0001-6538-4293</a>
+                    </span>
+                    
+                    <font class="signal">$_\rangle$</font>
+                </div>
+                                
+                <div id="footer" style="text-align:center;">
+                    <p></p>
+                    <span class="col-left">
+                    </span>
+                    <span class="col-right">
+                    </span>
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+</div>
+
+
+<script src="assets/js/jquery-2.1.1.min.js"></script>
+
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/modernizr.custom.72241.js"></script>
+<script src="assets/js/magister.js"></script>
+<script>
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        document.getElementById("myBtn").style.display = "block";
+    } else {
+        document.getElementById("myBtn").style.display = "none";
+    }
+}
+function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+}
+</script>
+
+<script type="text/javascript">
+(function(){var e,t,n,r,i,c;if(c=!!document.querySelector&&!!window.addEventListener)for(i=document.querySelectorAll("span.col-right a.jam"),e=function(e){return e.addEventListener("click",function(){var t;return t=document.querySelector(e.getAttribute("href")),t.classList.add("highlight"),setTimeout(function(){return t.classList.remove("highlight")},1e3)},!1)},t=0,r=i.length;t<r;t++)n=i[t],e(n)}).call(this);
+</script>
+
+</body>
 </html>
